@@ -1,0 +1,195 @@
+_G=_G or{}if _G.VH then return end _G.VH=true
+local A=game:GetService("Players")
+local B=game:GetService("UserInputService")
+local C=game:GetService("StarterGui")
+local D=A.LocalPlayer
+
+local E="VOID-1DAY"
+local F="vh_k.txt"
+local G=86400
+
+local function H()
+ if not isfile or not readfile then return false end
+ if not isfile(F) then return false end
+ local a=tonumber(readfile(F))
+ if not a then return false end
+ return(os.time()-a)<G
+end
+
+local function I()
+ if writefile then writefile(F,tostring(os.time())) end
+end
+
+local J={
+ M=Color3.fromRGB(130,90,220),
+ D=Color3.fromRGB(18,14,26),
+ S=Color3.fromRGB(190,150,255),
+ O=Color3.fromRGB(90,210,140),
+ F=Color3.fromRGB(200,80,80)
+}
+
+local K=Instance.new("ScreenGui")
+K.IgnoreGuiInset=true
+K.ResetOnSpawn=false
+K.Parent=game.CoreGui
+
+local L=Instance.new("Frame",K)
+L.Size=UDim2.new(0,260,0,160)
+L.Position=UDim2.new(.5,-130,.5,-80)
+L.BackgroundColor3=J.D
+L.BackgroundTransparency=.1
+L.BorderSizePixel=0
+Instance.new("UICorner",L).CornerRadius=UDim.new(0,16)
+local LS=Instance.new("UIStroke",L)
+LS.Color=J.S
+LS.Thickness=2
+
+local M=Instance.new("TextLabel",L)
+M.Size=UDim2.new(1,0,0,40)
+M.Text="VOID HONEY KEY"
+M.Font=Enum.Font.GothamBold
+M.TextSize=14
+M.TextColor3=Color3.new(1,1,1)
+M.BackgroundTransparency=1
+
+local N=Instance.new("TextBox",L)
+N.Size=UDim2.new(1,-40,0,36)
+N.Position=UDim2.new(0,20,0,55)
+N.PlaceholderText="ENTER KEY"
+N.Text=""
+N.Font=Enum.Font.Gotham
+N.TextSize=13
+N.TextColor3=Color3.new(1,1,1)
+N.BackgroundColor3=J.M
+N.BackgroundTransparency=.3
+N.BorderSizePixel=0
+Instance.new("UICorner",N).CornerRadius=UDim.new(0,10)
+
+local O=Instance.new("TextButton",L)
+O.Size=UDim2.new(1,-40,0,32)
+O.Position=UDim2.new(0,20,0,100)
+O.Text="UNLOCK (1 DAY)"
+O.Font=Enum.Font.GothamBold
+O.TextSize=13
+O.TextColor3=Color3.new(1,1,1)
+O.BackgroundColor3=J.M
+O.BorderSizePixel=0
+Instance.new("UICorner",O).CornerRadius=UDim.new(0,10)
+
+local P=Instance.new("TextButton",K)
+P.Size=UDim2.new(0,54,0,54)
+P.Position=UDim2.new(.03,0,.5,-27)
+P.Text="👾"
+P.TextSize=26
+P.Font=Enum.Font.GothamBold
+P.BackgroundColor3=J.M
+P.BackgroundTransparency=.15
+P.TextColor3=Color3.new(1,1,1)
+P.BorderSizePixel=0
+P.Visible=false
+Instance.new("UICorner",P).CornerRadius=UDim.new(1,0)
+
+local Q=Instance.new("Frame",K)
+Q.Size=UDim2.new(0,235,0,260)
+Q.Position=UDim2.new(.5,-117,.5,-130)
+Q.BackgroundColor3=J.D
+Q.BackgroundTransparency=.12
+Q.BorderSizePixel=0
+Q.Visible=false
+Q.Active=true
+Instance.new("UICorner",Q).CornerRadius=UDim.new(0,18)
+local QS=Instance.new("UIStroke",Q)
+QS.Color=J.S
+QS.Thickness=2
+
+local function R(y,t)
+ local b=Instance.new("TextButton",Q)
+ b.Size=UDim2.new(1,-24,0,38)
+ b.Position=UDim2.new(0,12,0,y)
+ b.Text=t
+ b.Font=Enum.Font.GothamBold
+ b.TextSize=13
+ b.TextColor3=Color3.new(1,1,1)
+ b.BackgroundColor3=J.M
+ b.BackgroundTransparency=.28
+ b.BorderSizePixel=0
+ Instance.new("UICorner",b).CornerRadius=UDim.new(0,12)
+ return b
+end
+
+local S=R(20,"SPEED : OFF")
+local T=R(65,"DESYNC")
+local U=R(110,"BLOCK ALL")
+
+local V=false
+local W=16
+local X=false
+
+S.MouseButton1Click:Connect(function()
+ V=not V
+ local h=D.Character and D.Character:FindFirstChildOfClass("Humanoid")
+ if h then
+  if V then W=h.WalkSpeed h.WalkSpeed=math.random(25,28)
+  else h.WalkSpeed=W end
+ end
+ S.Text=V and"SPEED : ON"or"SPEED : OFF"
+ S.BackgroundColor3=V and J.O or J.M
+end)
+
+T.MouseButton1Click:Connect(function()
+ if X then return end
+ X=true
+ T.BackgroundColor3=J.O
+ pcall(function()
+  loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/d5f5f93ed92458a33fc48a37ee2aa7a2.lua"))()
+ end)
+end)
+
+U.MouseButton1Click:Connect(function()
+ for _,p in ipairs(A:GetPlayers())do
+  if p~=D then
+   pcall(function()
+    C:SetCore("PromptBlockPlayer",p)
+   end)
+  end
+ end
+end)
+
+P.MouseButton1Click:Connect(function()
+ Q.Visible=not Q.Visible
+end)
+
+local Y,Z,AA
+Q.InputBegan:Connect(function(i)
+ if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then
+  Y=true Z=i.Position AA=Q.Position
+ end
+end)
+
+B.InputChanged:Connect(function(i)
+ if Y then
+  local d=i.Position-Z
+  Q.Position=UDim2.new(AA.X.Scale,AA.X.Offset+d.X,AA.Y.Scale,AA.Y.Offset+d.Y)
+ end
+end)
+
+B.InputEnded:Connect(function()Y=false end)
+
+if H() then
+ L:Destroy()
+ P.Visible=true
+else
+ O.MouseButton1Click:Connect(function()
+  if N.Text==E then
+   I()
+   L:Destroy()
+   P.Visible=true
+  else
+   O.Text="INVALID KEY"
+   O.BackgroundColor3=J.F
+   task.wait(1)
+   O.Text="UNLOCK (1 DAY)"
+   O.BackgroundColor3=J.M
+  end
+ end)
+end
